@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>S Kenchanagowda — Portfolio (R25EF225)</title>
+  <style>
+    :root {
+      --bg: #0b1320;
+      --surface: #131f33;
+      --surface-alt: #101a2b;
+      --border: #26354d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #0d9488;
+      --accent-soft: rgba(13, 148, 136, 0.16);
+      --accent-hover: #2dd4bf;
+      --sky: #38bdf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a {
+      color: var(--accent-hover);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(11, 19, 32, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+
+    .brand span {
+      color: var(--accent-hover);
+    }
+
+    nav {
+      display: flex;
+      gap: 1.25rem;
+      font-size: 0.95rem;
+    }
+
+    nav a {
+      color: var(--muted);
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    main {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+
+    section {
+      margin-bottom: 3.5rem;
+    }
+
+    .section-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-hover);
+      margin-bottom: 0.4rem;
+    }
+
+    h2 {
+      font-size: 1.65rem;
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero {
+      padding: 2.5rem 2rem;
+      background: linear-gradient(135deg, var(--surface) 0%, var(--surface-alt) 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 3.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent-hover);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      line-height: 1.2;
+      margin-bottom: 0.85rem;
+      letter-spacing: -0.025em;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 680px;
+      font-size: 1.05rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.65rem 1.2rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: #0f766e;
+    }
+
+    .btn-secondary {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-hover);
+    }
+
+    .about-grid,
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.4rem;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-hover);
+    }
+
+    .card h3 {
+      font-size: 1.12rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .project-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--sky);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-link {
+      display: inline-block;
+      margin-top: 0.9rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .skill-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.95rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.6rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 1.5rem;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <div class="brand">S <span>Kenchanagowda</span></div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="badge">SRN: R25EF225 · 3rd Semester B.Tech CSE · REVA University</div>
+      <h1>Hi, I'm S Kenchanagowda.<br />Building practical software &amp; sharpening problem-solving skills.</h1>
+      <p>
+        I am a Computer Science and Engineering undergraduate passionate about clean code,
+        data structures and algorithms, web development, and collaborative software engineering.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="https://github.com/skenchanagowda23-alt" target="_blank" rel="noopener">GitHub Profile</a>
+        <a class="btn btn-secondary" href="#projects">Explore Projects</a>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="section-label">About Me</div>
+      <h2>Background &amp; Learning Goal</h2>
+      <div class="about-grid">
+        <div class="card">
+          <h3>Who I Am</h3>
+          <p>
+            I am a 3rd-semester B.Tech CSE student at REVA University, Bengaluru. Through
+            Activities 1–4 of my Portfolio Building course, I established a disciplined
+            developer workflow using VS Code, Git, GitHub, and structured algorithmic practice.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Collaboration &amp; Workflow (Activity 3)</h3>
+          <p>
+            Practiced pair programming with GitLens and Live Share—learning how to review
+            changes, communicate technical decisions clearly, and maintain clean commit histories.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Career &amp; Learning Goal</h3>
+          <p>
+            My goal is to become a skilled Software Engineer who builds reliable, user-friendly
+            applications while continuously strengthening my foundations in full-stack
+            development and algorithms.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="section-label">Education</div>
+      <h2>Academic Background</h2>
+      <div class="card">
+        <h3>REVA University, Bengaluru</h3>
+        <p>B.Tech in Computer Science and Engineering (CSE) · 3rd Semester · SRN: R25EF225</p>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-label">Projects &amp; Repositories</div>
+      <h2>What I've Built</h2>
+      <div class="projects-grid">
+        <div class="card">
+          <span class="project-tag">Activities 1 &amp; 2</span>
+          <h3>Hello-World</h3>
+          <p>
+            My foundational repository created while setting up VS Code, Git, and GitHub
+            version control workflows.
+          </p>
+          <a class="project-link" href="https://github.com/skenchanagowda23-alt/Hello-World" target="_blank" rel="noopener">View Repository →</a>
+        </div>
+
+        <div class="card">
+          <span class="project-tag">Activity 4</span>
+          <h3>Leetcode-solutions</h3>
+          <p>
+            A structured collection of my LeetCode solutions with clean implementations
+            and documented problem-solving progress.
+          </p>
+          <a class="project-link" href="https://github.com/skenchanagowda23-alt/Leetcode-solutions" target="_blank" rel="noopener">View Repository →</a>
+        </div>
+
+        <div class="card">
+          <span class="project-tag">3rd Sem Practice</span>
+          <h3>HackerRank-3rdSem-Portfolio</h3>
+          <p>
+            A portfolio repository tracking my 3rd-semester HackerRank coding challenges
+            and algorithmic practice.
+          </p>
+          <a class="project-link" href="https://github.com/skenchanagowda23-alt/HackerRank-3rdSem-Portfolio" target="_blank" rel="noopener">View Repository →</a>
+        </div>
+
+        <div class="card">
+          <span class="project-tag">Web Development</span>
+          <h3>Activity-1-WEB-DEV</h3>
+          <p>
+            Web development coursework repository practicing HTML5, CSS3, and structured
+            frontend layouts.
+          </p>
+          <a class="project-link" href="https://github.com/skenchanagowda23-alt/Activity-1-WEB-DEV" target="_blank" rel="noopener">View Repository →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-label">Technical Stack</div>
+      <h2>Skills &amp; Tools</h2>
+      <div class="skills-list">
+        <span class="skill-chip">C</span>
+        <span class="skill-chip">C++</span>
+        <span class="skill-chip">Python</span>
+        <span class="skill-chip">JavaScript</span>
+        <span class="skill-chip">HTML5 &amp; CSS3</span>
+        <span class="skill-chip">Git &amp; GitHub</span>
+        <span class="skill-chip">VS Code &amp; GitLens</span>
+        <span class="skill-chip">Data Structures &amp; Algorithms</span>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-label">Connect</div>
+      <h2>Get in Touch</h2>
+      <div class="contact-card">
+        <div>
+          <h3>S Kenchanagowda (R25EF225)</h3>
+          <p style="color: var(--muted);">Open to collaborating on student projects, coding practice, and software engineering opportunities.</p>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/skenchanagowda23-alt" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn btn-secondary" href="mailto:your-email@example.com">Email Me</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 S Kenchanagowda (R25EF225) · Built for Portfolio Building Activity 12 ·
+    <a href="https://github.com/skenchanagowda23-alt" target="_blank" rel="noopener">github.com/skenchanagowda23-alt</a>
+  </footer>
+</body>
+</html>
